@@ -23,6 +23,9 @@ function useLanguage(locale) {
     photo.setAttribute('aria-label', label);
     photo.querySelector('img').alt = label;
   }
+  document.querySelectorAll('.research-image').forEach(image => {
+    image.alt = chinese ? image.dataset.altZh : image.dataset.altEn;
+  });
   document.querySelectorAll('.social-code').forEach(link => {
     link.setAttribute('aria-label', chinese ? link.dataset.zh : link.dataset.en);
   });
