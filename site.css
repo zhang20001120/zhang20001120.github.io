@@ -120,6 +120,38 @@ nav a, .brand { color: var(--ink); padding: 12px 11px; text-decoration: none; fo
 .contacts { gap: 11px 26px; overflow-wrap: anywhere; }
 .plain { padding: 0; border: 0; background: transparent; color: var(--deep); text-decoration: underline; text-underline-offset: .2em; }
 footer { padding: 25px 0 35px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+.site-mascot {
+  position: fixed;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  width: auto;
+  height: clamp(208px, 43vh, 319px);
+  z-index: 4;
+  pointer-events: none;
+}
+.site-mascot picture, .site-mascot img { display: block; width: auto; height: 100%; }
+.site-mascot picture { transform: translateX(24px); }
+.mascot-toggle {
+  pointer-events: auto;
+  position: absolute;
+  right: 1px;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #dfcad0;
+  background: #fffafc;
+  color: var(--deep);
+  font: 700 .78rem/1 var(--sans);
+  opacity: .72;
+}
+.mascot-toggle:hover, .mascot-toggle:focus-visible { opacity: 1; }
+@media (max-width: 660px) {
+  .site-mascot { height: clamp(124px, 24vh, 173px); }
+  .site-mascot picture { transform: translateX(10px); }
+}
 dialog { width: min(1050px, 96vw); border: 0; border-radius: 22px; padding: 0; background: #211c21; color: white; }
 dialog::backdrop { background: #181219e6; }
 .viewer { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 45px 12px 10px; position: relative; }
@@ -167,7 +199,7 @@ dialog::backdrop { background: #181219e6; }
 @media print {
   body, .hero, .tinted, #research { background: white; color: #000; }
   .wrap, .section, .hero { width: 100%; }
-  .masthead, .header, .hero-visual, .actions, #beyond, #outreach, .cv-block, .filters, footer, .plain { display: none !important; }
+  .masthead, .header, .hero-visual, .actions, #beyond, #outreach, .cv-block, .filters, footer, .plain, .site-mascot { display: none !important; }
   .hero-inner, .hero-copy { display: block; min-height: auto; padding: 0; color: #000; }
   .hero h1 { font-size: 38px; max-width: none; }
   .hero p { color: #000; }

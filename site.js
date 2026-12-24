@@ -4,6 +4,11 @@ const photos = [...document.querySelectorAll('.tile')];
 const lightbox = document.querySelector('#lightbox');
 const fullPhoto = document.querySelector('#full-photo');
 const photoTitle = document.querySelector('#photo-title');
+const mascotImage = document.querySelector('#site-mascot img');
+const mascotSource = document.querySelector('#mascot-motion-preference');
+const mascotToggle = document.querySelector('#mascot-toggle');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let mascotPaused = reducedMotion.matches;
 let activePhoto = null;
 let launchButton = null;
 
@@ -31,8 +36,31 @@ function useLanguage(locale) {
   });
   const labels = chinese ? ['关闭', '上一张', '下一张'] : ['Close', 'Previous photo', 'Next photo'];
   lightbox.querySelectorAll('[data-photo-action]').forEach((button, i) => button.setAttribute('aria-label', labels[i]));
+  updateMascotLabel();
   if (activePhoto) displayPhoto(activePhoto);
 }
+
+function updateMascotLabel() {
+  const chinese = root.lang === 'zh-CN';
+  const label = mascotPaused
+    ? (chinese ? '播放卡通人物动画' : 'Play character animation')
+    : (chinese ? '暂停卡通人物动画' : 'Pause character animation');
+  mascotToggle.textContent = mascotPaused ? '▶' : 'Ⅱ';
+  mascotToggle.setAttribute('aria-label', label);
+  mascotToggle.title = label;
+}
+
+function setMascotPaused(paused) {
+  mascotPaused = paused;
+  mascotSource.media = 'not all';
+  mascotImage.src = paused ? 'mascot-still.webp' : 'mascot-loop.webp';
+  updateMascotLabel();
+}
+
+mascotToggle.addEventListener('click', () => setMascotPaused(!mascotPaused));
+reducedMotion.addEventListener('change', event => setMascotPaused(event.matches));
+updateMascotLabel();
+mascotToggle.hidden = false;
 
 function applyFilter(button) {
   const {group, filter} = button.dataset;
