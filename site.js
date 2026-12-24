@@ -53,7 +53,7 @@ function updateMascotLabel() {
 function setMascotPaused(paused) {
   mascotPaused = paused;
   mascotSource.media = 'not all';
-  mascotImage.src = paused ? 'mascot-still.webp?v=2' : 'mascot-loop.webp?v=2';
+  mascotImage.src = paused ? 'mascot-still.webp?v=4' : 'mascot-loop.webp?v=4';
   updateMascotLabel();
 }
 
